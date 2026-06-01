@@ -1,0 +1,52 @@
+{
+  "id": "shell",
+  "name": "Shell 配置",
+  "icon": "file-text",
+  "fields": {
+    "shell": {
+      "label": "当前 Shell",
+      "type": "live-text",
+      "value": "shell",
+      "fallback": "zsh"
+    },
+    "configFiles": {
+      "label": "配置文件",
+      "type": "list",
+      "value": [
+        "~/.zprofile",
+        "~/.zshrc"
+      ]
+    },
+    "commands": {
+      "label": "常用命令",
+      "type": "commands",
+      "value": [
+        {
+          "name": "查看5173端口占用并且杀死",
+          "command": "lsof -ti :5173 | xargs kill -9"
+        },
+        {
+          "name": "查看当前 Shell",
+          "command": "echo $SHELL"
+        },
+        {
+          "name": "重载配置",
+          "command": "source ~/.zprofile"
+        },
+        {
+          "name": "查看环境变量",
+          "command": "env"
+        },
+        {
+          "name": "查看 PATH",
+          "command": "echo $PATH | tr ':' '\\n'"
+        }
+      ]
+    },
+    "notes": {
+      "label": "备注",
+      "type": "textarea",
+      "value": ".zprofile = 登录时执行（只跑1次）（全局环境、版本管理器）\n.zshrc = 新开终端/标签页每次都执行（反复跑）（交互美化、快捷命令）\n"
+    }
+  }
+}

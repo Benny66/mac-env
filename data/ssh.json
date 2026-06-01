@@ -1,0 +1,26 @@
+{
+  "id": "ssh",
+  "name": "SSH 配置",
+  "icon": "key",
+  "fields": {
+    "configFile": { "label": "配置文件", "type": "text", "value": "~/.ssh/config" },
+    "keys": {
+      "label": "SSH 密钥列表",
+      "type": "live-list",
+      "value": "ssh:keys",
+      "fallback": []
+    },
+    "commands": {
+      "label": "常用命令",
+      "type": "commands",
+      "value": [
+        { "name": "生成 SSH 密钥", "command": "ssh-keygen -t ed25519 -C \"<邮箱>\"" },
+        { "name": "启动 SSH agent", "command": "eval \"$(ssh-agent -s)\"" },
+        { "name": "添加密钥到 agent", "command": "ssh-add ~/.ssh/id_ed25519" },
+        { "name": "复制公钥", "command": "pbcopy < ~/.ssh/id_ed25519.pub" },
+        { "name": "测试 GitHub 连接", "command": "ssh -T git@github.com" }
+      ]
+    },
+    "notes": { "label": "备注", "type": "textarea", "value": "" }
+  }
+}

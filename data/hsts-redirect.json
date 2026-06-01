@@ -1,0 +1,25 @@
+{
+  "id": "hsts-redirect",
+  "name": "HSTS 强制跳转",
+  "icon": "shield",
+  "fields": {
+    "problem": {
+      "label": "问题描述",
+      "type": "textarea",
+      "value": "访问 http://git.tmeoa.com 自动跳转到 https，可能是浏览器 HSTS 缓存或服务器强制跳转导致。"
+    },
+    "steps": {
+      "label": "解决步骤",
+      "type": "commands",
+      "value": [
+        { "name": "Chrome 清除 HSTS（最有效）", "command": "地址栏输入 chrome://net-internals/#hsts → 找到 Delete domain security policies → 输入 git.tmeoa.com（不带 http/https） → 点 Delete → 关闭浏览器重开再访问 HTTP 地址" },
+        { "name": "Edge 清除 HSTS（最有效）", "command": "地址栏输入 edge://net-internals/#hsts → 找到 Delete domain security policies → 输入 git.tmeoa.com（不带 http/https） → 点 Delete → 关闭浏览器重开再访问 HTTP 地址" }
+      ]
+    },
+    "notes": {
+      "label": "备注",
+      "type": "textarea",
+      "value": "优先使用前两步即可解决。删除 HSTS 记录后必须关闭浏览器重新打开，再访问 HTTP 地址才会生效。"
+    }
+  }
+}

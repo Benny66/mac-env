@@ -1,0 +1,49 @@
+{
+  "id": "go",
+  "name": "Go 环境",
+  "icon": "terminal",
+  "fields": {
+    "manager": {
+      "label": "版本管理工具",
+      "type": "text",
+      "value": "goenv"
+    },
+    "path": {
+      "label": "安装路径",
+      "type": "text",
+      "value": "~/.goenv"
+    },
+    "configFile": {
+      "label": "环境变量配置文件",
+      "type": "text",
+      "value": "~/.zprofile"
+    },
+    "zprofileConfig": {
+      "label": "~/.zprofile 中 Goenv 配置",
+      "type": "code",
+      "value": "zprofile:goenv"
+    },
+    "goEnv": {
+      "label": "Go 环境变量",
+      "type": "go-env",
+      "value": []
+    },
+    "commands": {
+      "label": "常用命令",
+      "type": "commands",
+      "value": [
+        { "name": "查看可安装的 Go 版本", "command": "goenv install -l" },
+        { "name": "安装指定版本", "command": "goenv install <版本号>" },
+        { "name": "切换全局版本", "command": "goenv global <版本号>" },
+        { "name": "查看已安装版本", "command": "goenv versions" },
+        { "name": "查看当前 Go 版本", "command": "go version" },
+        { "name": "查看 Go 环境变量", "command": "go env" }
+      ]
+    },
+    "notes": {
+      "label": "备注",
+      "type": "textarea",
+      "value": ""
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "nodejs",
+  "name": "Node.js 环境",
+  "icon": "code",
+  "fields": {
+    "manager": { "label": "版本管理工具", "type": "text", "value": "nvm" },
+    "path": { "label": "安装路径", "type": "text", "value": "~/.nvm" },
+    "configFile": { "label": "环境变量配置文件", "type": "text", "value": "~/.zprofile" },
+    "zprofileConfig": { "label": "~/.zprofile 中 NVM 配置", "type": "code", "value": "zprofile:nvm" },
+    "globalPackages": {
+      "label": "全局安装的 npm 包",
+      "type": "live-list",
+      "value": "npm:global",
+      "fallback": ["@anthropic-ai/claude-code"]
+    },
+    "commands": {
+      "label": "常用命令",
+      "type": "commands",
+      "value": [
+        { "name": "查看可安装的 Node 版本", "command": "nvm ls-remote" },
+        { "name": "安装指定版本", "command": "nvm install <版本号>" },
+        { "name": "切换版本", "command": "nvm use <版本号>" },
+        { "name": "查看已安装版本", "command": "nvm ls" },
+        { "name": "设置默认版本", "command": "nvm alias default <版本号>" },
+        { "name": "查看当前 Node 版本", "command": "node -v" },
+        { "name": "全局安装 npm 包", "command": "npm install -g <包名>" },
+        { "name": "查看全局 npm 包", "command": "npm list -g --depth=0" },
+        { "name": "卸载全局 npm 包", "command": "npm uninstall -g <包名>" }
+      ]
+    },
+    "notes": { "label": "备注", "type": "textarea", "value": "" }
+  }
+}

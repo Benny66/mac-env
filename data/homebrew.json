@@ -1,0 +1,76 @@
+{
+  "id": "homebrew",
+  "name": "Homebrew",
+  "icon": "package",
+  "fields": {
+    "installed": {
+      "label": "已安装",
+      "type": "live-text",
+      "value": "brew:installed",
+      "fallback": "未检测到"
+    },
+    "installCommand": {
+      "label": "安装命令",
+      "type": "text",
+      "value": "/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
+    },
+    "packages": {
+      "label": "已安装的软件包",
+      "type": "live-list",
+      "value": "brew:packages",
+      "fallback": [
+        "cc-switch",
+        "nvm",
+        "goenv",
+        "claude-code"
+      ]
+    },
+    "commands": {
+      "label": "常用命令",
+      "type": "commands",
+      "value": [
+        {
+          "name": "更新 Homebrew",
+          "command": "brew update"
+        },
+        {
+          "name": "升级所有包",
+          "command": "brew upgrade"
+        },
+        {
+          "name": "搜索包",
+          "command": "brew search <关键词>"
+        },
+        {
+          "name": "安装包",
+          "command": "brew install <包名>"
+        },
+        {
+          "name": "查看已安装包",
+          "command": "brew list"
+        },
+        {
+          "name": "查看包信息",
+          "command": "brew info <包名>"
+        },
+        {
+          "name": "卸载包",
+          "command": "brew uninstall <包名>"
+        },
+        {
+          "name": "清理旧版本",
+          "command": "brew cleanup"
+        },
+        {
+          "name": "检查问题",
+          "command": "brew doctor"
+        }
+      ]
+    },
+    "notes": {
+      "label": "备注",
+      "type": "textarea",
+      "value": ""
+    }
+  }
+}

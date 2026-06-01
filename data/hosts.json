@@ -1,0 +1,33 @@
+{
+  "id": "hosts",
+  "name": "Hosts 配置",
+  "icon": "file-text",
+  "fields": {
+    "hostsFile": {
+      "label": "Hosts 文件路径",
+      "type": "text",
+      "value": "/etc/hosts"
+    },
+    "hostsContent": {
+      "label": "当前 Hosts 内容",
+      "type": "code",
+      "value": "hosts:content"
+    },
+    "commands": {
+      "label": "常用命令",
+      "type": "commands",
+      "value": [
+        { "name": "查看 hosts 文件", "command": "cat /etc/hosts" },
+        { "name": "编辑 hosts 文件", "command": "sudo vim /etc/hosts" },
+        { "name": "刷新 DNS 缓存", "command": "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder" },
+        { "name": "添加 hosts 条目", "command": "sudo sh -c 'echo \"127.0.0.1 example.local\" >> /etc/hosts'" },
+        { "name": "测试 hosts 解析", "command": "dscacheutil -q host -a name <域名>" }
+      ]
+    },
+    "notes": {
+      "label": "备注",
+      "type": "textarea",
+      "value": ""
+    }
+  }
+}

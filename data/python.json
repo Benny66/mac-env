@@ -1,0 +1,78 @@
+{
+  "id": "python",
+  "name": "Python 环境",
+  "icon": "code",
+  "fields": {
+    "manager": {
+      "label": "版本管理工具",
+      "type": "text",
+      "value": "pyenv"
+    },
+    "packageManager": {
+      "label": "包管理工具",
+      "type": "text",
+      "value": "pipx"
+    },
+    "installMethod": {
+      "label": "安装方式",
+      "type": "text",
+      "value": "brew install pyenv pipx"
+    },
+    "configFile": {
+      "label": "环境变量配置文件",
+      "type": "text",
+      "value": "~/.zprofile"
+    },
+    "zprofileConfig": {
+      "label": "~/.zprofile 中 Pyenv 配置",
+      "type": "code",
+      "value": "zprofile:pyenv"
+    },
+    "pythonVersion": {
+      "label": "当前 Python 版本",
+      "type": "live-text",
+      "value": "python:version",
+      "fallback": ""
+    },
+    "pythonPath": {
+      "label": "Python 路径",
+      "type": "live-text",
+      "value": "python:which",
+      "fallback": ""
+    },
+    "pyenvVersions": {
+      "label": "Pyenv 已安装版本",
+      "type": "live-list",
+      "value": "pyenv:versions",
+      "fallback": []
+    },
+    "pipxPackages": {
+      "label": "Pipx 全局包",
+      "type": "live-list",
+      "value": "pipx:list",
+      "fallback": []
+    },
+    "commands": {
+      "label": "常用命令",
+      "type": "commands",
+      "value": [
+        { "name": "查看已安装 Python 版本", "command": "pyenv versions" },
+        { "name": "查看可安装的 Python 版本", "command": "pyenv install -l" },
+        { "name": "安装指定 Python 版本", "command": "pyenv install <版本号>" },
+        { "name": "切换全局 Python 版本", "command": "pyenv global <版本号>" },
+        { "name": "查看当前 Python 版本", "command": "python3 --version" },
+        { "name": "查看 Python 路径", "command": "which python3" },
+        { "name": "安装 pipx 全局包", "command": "pipx install <包名>" },
+        { "name": "查看已安装的 pipx 包", "command": "pipx list" },
+        { "name": "卸载 pipx 全局包", "command": "pipx uninstall <包名>" },
+        { "name": "升级 pipx 包", "command": "pipx upgrade <包名>" },
+        { "name": "升级所有 pipx 包", "command": "pipx upgrade-all" }
+      ]
+    },
+    "notes": {
+      "label": "备注",
+      "type": "textarea",
+      "value": "pyenv 管理 Python 解释器版本，pipx 管理全局安装的 Python 应用工具。\n通过 Homebrew 安装后，需在 ~/.zprofile 中配置环境变量。"
+    }
+  }
+}
